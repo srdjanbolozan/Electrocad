@@ -758,6 +758,80 @@ const BuzzerNode = ({ id }) => (
   </div>
 );
 
+const Tft18Node = ({ id }) => (
+  <div style={{ position: 'relative', width: '220px', height: '220px' }}>
+    <img
+      src={process.env.PUBLIC_URL + '/tft1.8.png'}
+      alt="1.8 inch TFT SPI Display"
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain',
+        display: 'block',
+        filter: 'drop-shadow(0px 4px 8px rgba(0,0,0,0.35))',
+      }}
+    />
+
+    {/* --- 8 PINOVA NA DONJEM HEADERU (Sleva na desno: VCC, GND, CS, RESET, A0, SDA, SCK, LED) --- */}
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-vcc`}
+      style={{ ...pinStyle, bottom: '18.5%', left: '53.0%', background: '#ff0000' }}
+      title="VCC"
+    />
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-gnd`}
+      style={{ ...pinStyle, bottom: '20.5%', left: '56.2%', background: '#000000' }}
+      title="GND"
+    />
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-cs`}
+      style={{ ...pinStyle, bottom: '22.5%', left: '59.4%', background: '#f9e2af' }}
+      title="CS"
+    />
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-reset`}
+      style={{ ...pinStyle, bottom: '24.5%', left: '62.6%', background: '#f9e2af' }}
+      title="RESET"
+    />
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-a0`}
+      style={{ ...pinStyle, bottom: '26.5%', left: '65.8%', background: '#f9e2af' }}
+      title="A0 (DC)"
+    />
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-sda`}
+      style={{ ...pinStyle, bottom: '28.5%', left: '69.0%', background: '#f9e2af' }}
+      title="SDA (MOSI)"
+    />
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-sck`}
+      style={{ ...pinStyle, bottom: '30.5%', left: '72.2%', background: '#f9e2af' }}
+      title="SCK"
+    />
+    <Handle
+      type="source"
+      position={Position.Bottom}
+      id={`${id}-led`}
+      style={{ ...pinStyle, bottom: '32.5%', left: '75.4%', background: '#89b4fa' }}
+      title="LED (Backlight)"
+    />
+  </div>
+);
+
 const UltrasonicNode = ({ id }) => (
   <div style={{ position: 'relative', width: '220px', height: '130px' }}>
     <img
@@ -1060,6 +1134,7 @@ const nodeTypes = {
   oledNode: OledNode,
   rfidNode: RfidNode,
   buzzerNode: BuzzerNode,
+  tft18Node: Tft18Node,
   resistorNode: ResistorNode,
   pirSensorNode: PirSensorNode,
   protoboardNode: ProtoboardNode
@@ -1244,6 +1319,10 @@ useEffect(() => {
           </div>
           <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'pirSensorNode')} draggable style={itemStyle}>
           🚶‍♂️ PIR Senzor Pokreta
+          </div>
+
+          <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'tft18Node')} draggable style={itemStyle}>
+           🖼️ TFT Displej (1.8")
           </div>
 
           <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'sevenSegmentNode')} draggable style={itemStyle}>
