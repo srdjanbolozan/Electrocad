@@ -1173,6 +1173,63 @@ const RelayNode = ({ id }) => (
   </div>
 );
 
+const Pcb4x6Node = ({ id }) => {
+  const cols = 20;
+  const rows = 14;
+
+  const startX = 11.2;
+  const stepX = 4.09;
+
+  const startY = 12.5;
+  const stepY = 5.77;
+
+  const handles = [];
+
+  for (let r = 1; r <= rows; r++) {
+    for (let c = 1; c <= cols; c++) {
+      const pinId = `${id}-r${r}-c${c}`;
+      const posX = startX + (c - 1) * stepX;
+      const posY = startY + (r - 1) * stepY;
+
+      handles.push(
+        <Handle
+          key={pinId}
+          type="source"
+          position={r <= rows / 2 ? Position.Top : Position.Bottom}
+          id={pinId}
+          style={{
+            ...pinStyle,
+            top: `${posY}%`,
+            left: `${posX}%`,
+            width: '5px',
+            height: '5px',
+            background: '#d9d9d9',
+            border: '1px solid #1f5e2b',
+          }}
+          title={`Pin R${r}C${c}`}
+        />
+      );
+    }
+  }
+
+  return (
+    <div style={{ position: 'relative', width: '320px', height: '215px' }}>
+      <img
+        src={process.env.PUBLIC_URL + '/pcb4x6.png'}
+        alt="PCB 4x6 cm Prototype Board"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          display: 'block',
+          filter: 'drop-shadow(0px 4px 8px rgba(0,0,0,0.35))',
+        }}
+      />
+      {handles}
+    </div>
+  );
+};
+
 const MotorNode = ({ id }) => (
   <div style={{ width: '160px', background: '#334155', border: '2px solid #94a3b8', borderRadius: '8px', padding: '10px', color: '#fff', position: 'relative' }}>
     <div style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '11px', color: '#cbd5e1', marginBottom: '6px' }}>🔒 MOTOR BRAVE (12V)</div>
@@ -1213,6 +1270,7 @@ const nodeTypes = {
   buzzerNode: BuzzerNode,
   tft18Node: Tft18Node,
   gm65Node: Gm65Node,
+  pcb4x6Node: Pcb4x6Node,
   resistorNode: ResistorNode,
   pirSensorNode: PirSensorNode,
   protoboardNode: ProtoboardNode
@@ -1434,6 +1492,10 @@ useEffect(() => {
           </div>
           <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'resistorNode')} draggable style={itemStyle}>
           ⚡ Otpornik
+          </div>
+
+          <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'pcb4x6Node')} draggable style={itemStyle}>
+          🟩 PCB Pločica (4×6 cm)
           </div>
 
           <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'buzzerNode')} draggable style={itemStyle}>
