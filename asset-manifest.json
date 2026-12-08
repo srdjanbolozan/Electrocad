@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/Electrocad/static/css/main.616ba065.css",
-    "main.js": "/Electrocad/static/js/main.bb3b2c5e.js",
+    "main.js": "/Electrocad/static/js/main.f35facf6.js",
     "static/js/453.3cd7187a.chunk.js": "/Electrocad/static/js/453.3cd7187a.chunk.js",
     "index.html": "/Electrocad/index.html",
     "main.616ba065.css.map": "/Electrocad/static/css/main.616ba065.css.map",
-    "main.bb3b2c5e.js.map": "/Electrocad/static/js/main.bb3b2c5e.js.map",
+    "main.f35facf6.js.map": "/Electrocad/static/js/main.f35facf6.js.map",
     "453.3cd7187a.chunk.js.map": "/Electrocad/static/js/453.3cd7187a.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.616ba065.css",
-    "static/js/main.bb3b2c5e.js"
+    "static/js/main.f35facf6.js"
   ]
 }
