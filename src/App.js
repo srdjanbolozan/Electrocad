@@ -878,6 +878,82 @@ const UltrasonicNode = ({ id }) => (
   </div>
 );
 
+const Sw6Node = ({ id }) => (
+  <div style={{ position: 'relative', width: '260px', height: '240px' }}>
+    <img
+      src={process.env.PUBLIC_URL + '/SW6.png'}
+      alt="6 Buttons Module SW1-SW6"
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain',
+        display: 'block',
+        filter: 'drop-shadow(0px 4px 8px rgba(0,0,0,0.3))',
+      }}
+    />
+
+    {/* --- NAPAJANJE (+5V levo, GND desno) --- */}
+    <Handle
+      type="source"
+      position={Position.Left}
+      id={`${id}-5v`}
+      style={{ ...pinStyle, top: '37.5%', left: '6.5%', background: '#ff0000' }}
+      title="+5V"
+    />
+    <Handle
+      type="source"
+      position={Position.Right}
+      id={`${id}-gnd`}
+      style={{ ...pinStyle, top: '30.5%', right: '2.0%', background: '#000000' }}
+      title="GND"
+    />
+
+    {/* --- 6 PINOVA NA SREDNJEM HEADERU (SW1 do SW6 odozgo nadole) --- */}
+    <Handle
+      type="source"
+      position={Position.Right}
+      id={`${id}-sw1`}
+      style={{ ...pinStyle, top: '24.5%', left: '45.5%', background: '#f9e2af' }}
+      title="SW1"
+    />
+    <Handle
+      type="source"
+      position={Position.Right}
+      id={`${id}-sw2`}
+      style={{ ...pinStyle, top: '30.3%', left: '45.5%', background: '#f9e2af' }}
+      title="SW2"
+    />
+    <Handle
+      type="source"
+      position={Position.Right}
+      id={`${id}-sw3`}
+      style={{ ...pinStyle, top: '36.1%', left: '45.5%', background: '#f9e2af' }}
+      title="SW3"
+    />
+    <Handle
+      type="source"
+      position={Position.Right}
+      id={`${id}-sw4`}
+      style={{ ...pinStyle, top: '41.9%', left: '45.5%', background: '#f9e2af' }}
+      title="SW4"
+    />
+    <Handle
+      type="source"
+      position={Position.Right}
+      id={`${id}-sw5`}
+      style={{ ...pinStyle, top: '47.7%', left: '45.5%', background: '#f9e2af' }}
+      title="SW5"
+    />
+    <Handle
+      type="source"
+      position={Position.Right}
+      id={`${id}-sw6`}
+      style={{ ...pinStyle, top: '53.5%', left: '45.5%', background: '#f9e2af' }}
+      title="SW6"
+    />
+  </div>
+);
+
 const LdrNode = ({ id }) => (
   <div style={{ position: 'relative', width: '100px', height: '150px' }}>
     <img
@@ -1177,11 +1253,11 @@ const Pcb4x6Node = ({ id }) => {
   const cols = 20;
   const rows = 14;
 
-  const startX = 11.2;
-  const stepX = 4.09;
+  const startX = 10.0;
+  const stepX = 4.18;
 
-  const startY = 12.5;
-  const stepY = 5.77;
+  const startY = 9.0;
+  const stepY = 6.10;
 
   const handles = [];
 
@@ -1255,6 +1331,7 @@ const nodeTypes = {
   ledArrayNode: LedArrayNode,
   sevenSegmentNode: SevenSegmentNode,
   buttonsModuleNode: ButtonsModuleNode,
+  sw6Node: Sw6Node,
   mq2Node: MQ2Node,
   flameNode: FlameNode,
   lcdNode: Lcd1602Node,
@@ -1431,7 +1508,10 @@ useEffect(() => {
           🚨 Modul 6 LED Dioda
           </div>
           
-          
+          <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'sw6Node')} draggable style={itemStyle}>
+          🔘 Modul 6 Tastera (SW1–SW6)
+          np</div>
+
           <div onDragStart={(e) => e.dataTransfer.setData('application/reactflow', 'buttonsModuleNode')} draggable style={itemStyle}>
           🔘 Modul sa 5 Tastera
           </div>
